@@ -11,6 +11,7 @@ public:
 
     void ImGuiNewFrame() override;
     void ImGuiRenderDrawData() override;
+    void ImGuiRebuildFontsTexture() override;
 
     void Clear(Color32 clearColor) override;
     void Present() override;

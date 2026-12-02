@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include "Collisions.h"
 #include "Queue.h"
+#include "Tools.h"
 
 namespace
 {
@@ -47,7 +48,7 @@ void RaycastTool::Render(bool& toolActive)
     if(!toolActive) { return; }
 
     // Sets the default size of the window on first open.
-    ImGui::SetNextWindowSize(ImVec2(430, 450), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSize(ImVec2(430 * Tools::GetScale(), 450 * Tools::GetScale()), ImGuiCond_FirstUseEver);
 
     // Begin the window. Early out if collapsed.
     if(ImGui::Begin("Raycasts", &toolActive))
