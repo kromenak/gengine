@@ -11,7 +11,6 @@
 #include "UITextBuffer.h"
 #include "UITextInput.h"
 #include "UIUtil.h"
-#include "Window.h"
 
 ConsoleUI::ConsoleUI(bool mini) : Actor("Console", TransformType::RectTransform),
     mMini(mini)
@@ -395,7 +394,8 @@ void ConsoleUI::Refresh()
 void ConsoleUI::RefreshMaxScrollbackLineCount()
 {
     // Calculate max number of lines in the console.
-    float availableHeight = static_cast<float>(Window::GetHeight());
+    // Use the canvas height, not the window height: when UI is scaled up, the canvas is shorter (in UI units) than the window is (in pixels).
+    float availableHeight = static_cast<RectTransform*>(GetTransform())->GetSize().y;
     availableHeight -= kPaddingAboveScrollback;
     availableHeight -= CalcInputFieldHeight();
     mMaxScrollbackLineCount = static_cast<int>(availableHeight / (mScrollbackBuffer->GetFont()->GetGlyphHeight() + 1));
