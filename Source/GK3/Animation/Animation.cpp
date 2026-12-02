@@ -778,13 +778,17 @@ void Animation::ParseFromData(uint8_t* data, uint32_t dataLength)
                         // The YAK name is *almost* always prefixed with the language code (E). *Almost* always.
                         // We want to store the name *without* the language code, so detect and remove it if it's there.
                         // NOTE: In the french version YAK name is prefixed with f (in lowercase)
-                        if(std::toupper(line.entries[2].key[0]) == Localizer::GetLocalePrefix()[0])
+                        // NOTE: Localized files sometimes kept the English prefix (e.g. Italian ICOLLIDE.MOM references "e1EK6L3WHI2").
+                        // License plate plus sequence number is always 10 characters, so an 11 character name starting with E is prefixed too.
+                        const std::string& yakName = line.entries[2].key;
+                        char yakPrefix = static_cast<char>(std::toupper(yakName[0]));
+                        if(yakPrefix == Localizer::GetLocalePrefix()[0] || (yakPrefix == 'E' && yakName.size() == 11))
                         {
-                            node->licensePlate = line.entries[2].key.substr(1);
+                            node->licensePlate = yakName.substr(1);
                         }
                         else
                         {
-                            node->licensePlate = line.entries[2].key;
+                            node->licensePlate = yakName;
                         }
                     }
                 }
