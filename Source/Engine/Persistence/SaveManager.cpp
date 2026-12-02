@@ -8,6 +8,7 @@
 #include "GK3UI.h"
 #include "InputManager.h"
 #include "InventoryManager.h"
+#include "Localizer.h"
 #include "LocationManager.h"
 #include "Paths.h"
 #include "ProgressBar.h"
@@ -167,7 +168,7 @@ void SaveManager::HandleQuickSaveQuickLoad()
             }
 
             // Save to quick save slot.
-            Save("(Quick Save)", quickSaveIndex, true);
+            Save(gLocalizer.GetText("QuickSaveName"), quickSaveIndex, true);
         }
     }
     else if(gInputManager.IsKeyLeadingEdge(SDL_SCANCODE_F6))

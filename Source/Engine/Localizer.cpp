@@ -15,11 +15,45 @@ namespace
 {
     // A prefix added to the front of certain localized assets.
     std::string localePrefix = "E";
+
+    // The ISO 639 name of the locale in use (en, fr, it, etc).
+    std::string localeName = "en";
+
+    // A few strings are not in the data files: the original executable hard-coded them in its string table.
+    // These are the translations from that string table, keyed by locale name. English is the fallback for other locales.
+    const std::unordered_map<std::string, std::unordered_map<std::string, std::string>> kBuiltInText = {
+        { "QuickSaveName", {
+            { "en", "(Quick Save)" },
+            { "de", "(Schnellspeicherung)" },
+            { "es", "(Almacenamiento rápido)" },
+            { "fr", "(Sauvegarde Rapide)" },
+            { "it", "(Salvataggio Rapido)" }
+        }},
+        { "EmptySaveSlot", {
+            { "en", "[Empty]" },
+            { "de", "[Leer]" },
+            { "es", "[Vacío]" },
+            { "fr", "[Vide]" },
+            { "it", "[vuoto]" }
+        }},
+        // The English executable hard-codes the Sidney search history menu name.
+        // The Italian one reads it from SIDNEY.TXT instead, so this key is only present in Italian data.
+        { "HistoryMenuName", {
+            { "en", "History" }
+        }}
+    };
+
+    // Some localized text files misspell a key. Maps the expected key to the misspelled one.
+    const std::pair<const char*, const char*> kMisspelledKeys[] = {
+        // Italian STRINGS.TXT
+        { "tb_advGraphOptFiltering", "ttb_advGraphOptFiltering" }
+    };
 }
 
-void Localizer::SetLocalePrefix(const std::string& prefix)
+void Localizer::SetLocale(const std::string& name, char prefix)
 {
-    localePrefix = prefix;
+    localeName = StringUtil::ToLowerCopy(name);
+    localePrefix = std::string(1, prefix);
 }
 
 /*static*/ const std::string& Localizer::GetLocalePrefix()
@@ -81,6 +115,16 @@ void Localizer::Load(const std::string& fileName, const std::string& sectionName
         }
     }
 
+    // Make text under a misspelled key available under the expected key.
+    for(const auto& [expectedKey, misspelledKey] : kMisspelledKeys)
+    {
+        auto it = mKeyToText.find(misspelledKey);
+        if(it != mKeyToText.end() && !HasText(expectedKey))
+        {
+            mKeyToText[expectedKey] = it->second;
+        }
+    }
+
     // Done with text asset.
     delete textFile;
 }
@@ -97,6 +141,21 @@ std::string Localizer::GetText(const std::string& key) const
     if(it != mKeyToText.end())
     {
         return it->second;
+    }
+
+    // Fall back on text the original executable hard-coded, in this locale if available, otherwise in English.
+    auto builtInIt = kBuiltInText.find(key);
+    if(builtInIt != kBuiltInText.end())
+    {
+        auto textIt = builtInIt->second.find(localeName);
+        if(textIt == builtInIt->second.end())
+        {
+            textIt = builtInIt->second.find("en");
+        }
+        if(textIt != builtInIt->second.end())
+        {
+            return textIt->second;
+        }
     }
 
     // Return the key back if no localization exists.

@@ -17,7 +17,7 @@ class TextAsset;
 class Localizer
 {
 public:
-    static void SetLocalePrefix(const std::string& prefix);
+    static void SetLocale(const std::string& name, char prefix);
     static const std::string& GetLocalePrefix();
     template<typename T> static T* LoadLocalizedAsset(const std::string& name, AssetScope scope = AssetScope::Global, const std::string& assetCacheId = "");
 
@@ -27,6 +27,9 @@ public:
     void Load(const std::string& fileName, const std::string& sectionName = "");
 
     bool HasText(const std::string& key) const;
+
+    // Returns the text for the key from the loaded file. If the file doesn't have it, falls back on text the original executable hard-coded.
+    // If neither has it, returns the key.
     std::string GetText(const std::string& key) const;
 
 private:
