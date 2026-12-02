@@ -500,7 +500,7 @@ void SidneySearch::Init(Actor* parent)
     // This menu bar only has one dropdown (web page history) that is oddly positioned...
     mMenuBar.Init(mRoot, SidneyUtil::GetSearchLocalizer().GetText("ScreenName"));
     mMenuBar.SetFirstDropdownPosition(405.0f);
-    mMenuBar.AddDropdown("History");
+    mMenuBar.AddDropdown(SidneyUtil::GetSearchLocalizer().GetText("HistoryMenuName"));
 
     // Create popup.
     mPopup = new SidneyPopup(mRoot);

@@ -355,8 +355,8 @@ bool GEngine::InitAssetManager()
         return false;
     }
 
-    // Use the locale prefix detected for the data folder that will be used.
-    Localizer::SetLocalePrefix(std::string(1, dataDirectory.localePrefix));
+    // Use the locale detected for the data folder that will be used.
+    Localizer::SetLocale(dataDirectory.localeName, dataDirectory.localePrefix);
 
     // Load GK3.ini from the root directory so we can bootstrap asset search paths.
     gAssetManager.AddSearchPath("");
