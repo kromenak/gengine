@@ -728,7 +728,8 @@ void Animation::ParseFromData(uint8_t* data, uint32_t dataLength)
                 else if(StringUtil::EqualsIgnoreCase(keyword, "SPEAKERCAPTION"))
                 {
                     // [FRAME] SPEAKERCAPTION [END_FRAME] [NOUN] [CAPTION]
-                    if(line.entries.size() >= 4)
+                    // NOTE: The caption can be missing entirely (e.g. Italian 207AEND.YAK and INTRO.YAK), in which case there's nothing to show.
+                    if(line.entries.size() >= 5)
                     {
                         // Read end frame.
                         int endFrame = line.entries[2].GetValueAsInt();
