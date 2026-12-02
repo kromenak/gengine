@@ -38,6 +38,7 @@
 #include "Tools.h"
 #include "UICanvas.h"
 #include "VerbManager.h"
+#include "VideoHelper.h"
 #include "Window.h"
 
 // Includes for all asset types
@@ -547,7 +548,8 @@ void GEngine::ShowOpeningMovies()
         // Otherwise, go straight to the title screen.
         if(gSaveManager.GetRunCount() <= 1)
         {
-            gGK3UI.GetVideoPlayer()->Play("intro", true, true, [this](){
+            // Some localizations (e.g. Italian) caption the intro movie with INTRO.YAK.
+            VideoHelper::PlayVideoWithCaptions("intro", [this](){
                 ShowTitleScreen();
             });
         }
