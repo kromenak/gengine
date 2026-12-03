@@ -2,6 +2,7 @@
 
 #include <cstring>
 #include <fstream>
+#include <unordered_map>
 
 #include "Log.h"
 #include "StringUtil.h"
@@ -73,23 +74,38 @@ bool Path::FindFullPath(const std::string& fileName, const std::string& relative
     // To combat this, we need to make Linux act case-insensitive.
     // The only way I can think to do this is to manually list directory contents and do a case-insensitive filename comparison.
 
-    // Since this function will be called frequently and possibly from different threads, specify a thread local vector to reuse.
-    thread_local std::vector<std::string> files;
+    // Listing a directory on every call is very slow for directories with many files (e.g. texture packs with thousands of files).
+    // So each directory is listed once, and its files are cached in a map from lowercase file name to actual file name.
+    // This function is called frequently and possibly from different threads, so the cache is thread local.
+    thread_local std::unordered_map<std::string, std::unordered_map<std::string, std::string>> directoryCache;
+    auto dirIt = directoryCache.find(relativeSearchPath);
+    if(dirIt == directoryCache.end())
+    {
+        std::vector<std::string> files;
+        Directory::List(files, relativeSearchPath, FILETYPE_FILE);
 
-    // Clear the list and populate with names of all files in this directory.
-    files.clear();
-    Directory::List(files, relativeSearchPath, FILETYPE_FILE);
+        std::unordered_map<std::string, std::string> filesByLowercaseName;
+        filesByLowercaseName.reserve(files.size());
+        for(std::string& file : files)
+        {
+            std::string lowercaseName = StringUtil::ToLowerCopy(file);
+            filesByLowercaseName.emplace(std::move(lowercaseName), std::move(file));
+        }
+        dirIt = directoryCache.emplace(relativeSearchPath, std::move(filesByLowercaseName)).first;
+    }
 
     // See if any file on disk has the same name as the passed in file name (ignoring case).
-    for(auto& file : files)
+    // Double-check it still exists, in case it was deleted after the directory was cached.
+    auto fileIt = dirIt->second.find(StringUtil::ToLowerCopy(fileName));
+    if(fileIt != dirIt->second.end())
     {
-        if(StringUtil::EqualsIgnoreCase(fileName, file))
+        outPath = Path::Combine({ relativeSearchPath, fileIt->second });
+        if(File::Exists(outPath))
         {
-            outPath = Path::Combine({ relativeSearchPath, file });
             return true;
         }
     }
-    //NOTE: worst case, falls through to failsafe method below.
+    //NOTE: worst case (e.g. a file created after the directory was cached), falls through to failsafe method below.
     #endif
 
     #if defined(PLATFORM_MAC)
