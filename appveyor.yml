@@ -29,7 +29,7 @@ max_jobs: 1
 # Build for Windows, Mac, and Linux.
 image:
   - macos
-  - Ubuntu
+  - Ubuntu2404
   - Visual Studio 2022
 
 # Init script runs before cloning the repo.
@@ -64,7 +64,7 @@ for:
 -
   matrix:
     only:
-      - image: Ubuntu
+      - image: Ubuntu2404
   before_build:
     - sh: sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install mesa-common-dev libgl1-mesa-dev libglu1-mesa-dev
     - sh: cmake -B build_appveyor -DCMAKE_BUILD_TYPE=Release
