@@ -68,7 +68,7 @@ for:
   before_build:
     - sh: sudo apt-get update -qq
     - sh: sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install patchelf mesa-common-dev libgl1-mesa-dev libglu1-mesa-dev
-    - sh: cmake -B build_appveyor -DCMAKE_BUILD_TYPE=Release
+    - sh: cmake -B build_appveyor -DCMAKE_BUILD_TYPE=${CONFIGURATION}
   build_script:
     - sh: cmake --build build_appveyor --target deploy
   before_test:
