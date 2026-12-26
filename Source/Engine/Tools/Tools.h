@@ -27,4 +27,7 @@ namespace Tools
     bool EatingKeyboardInputs();
 
     void ShowSettings();
+
+    // Tools are scaled up at high resolutions so they remain legible. Hard-coded sizes in tools should be multiplied by this.
+    float GetScale();
 }

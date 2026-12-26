@@ -58,6 +58,7 @@ public:
     // IMGUI Support
     virtual void ImGuiNewFrame() = 0;
     virtual void ImGuiRenderDrawData() = 0;
+    virtual void ImGuiRebuildFontsTexture() = 0;
 
     // Render loop
     virtual void Clear(Color32 clearColor) = 0;

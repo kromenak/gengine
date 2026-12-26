@@ -5,6 +5,7 @@
 #include "Asset.h"
 #include "AssetManager.h"
 #include "InspectorUtil.h"
+#include "Tools.h"
 
 #include "Animation.h"
 #include "Audio.h"
@@ -31,7 +32,7 @@ void AssetsTool::Render(bool& toolActive)
     if(!toolActive) { return; }
 
     // Sets the default size of the hierarchy window on first open.
-    ImGui::SetNextWindowSize(ImVec2(430, 450), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSize(ImVec2(430 * Tools::GetScale(), 450 * Tools::GetScale()), ImGuiCond_FirstUseEver);
 
     // Begin the hierarchy window. Early out if collapsed.
     if(!ImGui::Begin("Assets", &toolActive))
@@ -41,7 +42,7 @@ void AssetsTool::Render(bool& toolActive)
     }
 
     // Adds some extra padding around the edges.
-    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(2, 2));
+    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(2 * Tools::GetScale(), 2 * Tools::GetScale()));
 
     // Figure out half size of window, since we will put assets on left and properties on right (for now).
     ImGuiStyle& style = ImGui::GetStyle();

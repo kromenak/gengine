@@ -260,6 +260,12 @@ void GAPI_OpenGL::ImGuiRenderDrawData()
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
 
+void GAPI_OpenGL::ImGuiRebuildFontsTexture()
+{
+    ImGui_ImplOpenGL3_DestroyFontsTexture();
+    ImGui_ImplOpenGL3_CreateFontsTexture();
+}
+
 void GAPI_OpenGL::Clear(Color32 clearColor)
 {
     glClearColor(clearColor.r / 255.0f,

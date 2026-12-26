@@ -4,8 +4,10 @@
 #include <imgui_impl_sdl.h>
 
 #include "GAPI.h"
+#include "GMath.h"
 #include "InputManager.h"
 #include "SceneManager.h"
+#include "Window.h"
 
 #include "AssetsTool.h"
 #include "HierarchyTool.h"
@@ -31,6 +33,33 @@ namespace
     AssetsTool assets;
     RaycastTool raycasts;
     SettingsTool settings;
+
+    // The scale tools are currently rendered at. Zero until first calculated.
+    float toolsScale = 0.0f;
+
+    void RefreshScale()
+    {
+        // IMGUI's default font and style look right up to around 1080p. Above that, scale up by whole multiples.
+        // Whole multiples keep the default bitmap font crisp.
+        constexpr float kReferenceHeight = 1080.0f;
+        float scale = Math::Max(Math::Floor(Window::GetHeight() / kReferenceHeight), 1.0f);
+        if(Math::AreEqual(scale, toolsScale)) { return; }
+        toolsScale = scale;
+
+        // Rebuild the font at the scaled size, rather than stretching the 1x font (which looks blurry).
+        ImGuiIO& io = ImGui::GetIO();
+        io.Fonts->Clear();
+        ImFontConfig fontConfig;
+        fontConfig.SizePixels = 13.0f * scale;
+        io.Fonts->AddFontDefault(&fontConfig);
+        GAPI::Get()->ImGuiRebuildFontsTexture();
+
+        // Scale paddings, spacings, rounding, etc. Reset first, since scaling is applied on top of current values.
+        ImGuiStyle& style = ImGui::GetStyle();
+        style = ImGuiStyle();
+        ImGui::StyleColorsDark(&style);
+        style.ScaleAllSizes(scale);
+    }
 }
 
 void Tools::Init()
@@ -82,6 +111,9 @@ void Tools::Render()
 
     // Start a new frame.
     GAPI::Get()->ImGuiNewFrame();
+
+    // Must happen after the GAPI creates its IMGUI device objects (above), but before IMGUI starts a new frame (below).
+    RefreshScale();
     ImGui_ImplSDL2_NewFrame();
     ImGui::NewFrame();
 
@@ -155,5 +187,10 @@ void Tools::ShowSettings()
     toolsActive = true;
     renderMainMenu = false;
     mainMenu.settingsToolActive = true;
+}
+
+float Tools::GetScale()
+{
+    return Math::Max(toolsScale, 1.0f);
 }
 

@@ -219,7 +219,8 @@ void ActionBar::Show(const std::string& noun, VerbType verbType, std::vector<con
         // (One known case: launch game, load save game on 303P timeblock screen. The first action bar shown doesn't center on pointer.)
         if(mButtonHolder->GetAnchoredPosition() == Vector2::Zero)
         {
-            mButtonHolder->SetAnchoredPosition(Window::GetSize() * 0.5f);
+            // Screen center is in pixels; convert to canvas space, which differs when UI is scaled up.
+            mButtonHolder->SetAnchoredPosition(GetTransform()->GetWorldToLocalMatrix().TransformPoint(Window::GetSize() * 0.5f));
         }
 
         // If bar shows in same spot as previous, it may have more buttons and can extend off-screen.

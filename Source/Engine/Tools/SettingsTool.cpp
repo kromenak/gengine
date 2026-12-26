@@ -4,6 +4,7 @@
 
 #include "GKPrefs.h"
 #include "SaveManager.h"
+#include "Tools.h"
 
 namespace
 {
@@ -25,7 +26,7 @@ void SettingsTool::Render(bool& toolActive)
     if(!toolActive) { return; }
 
     // Sets the default size of the window on first open.
-    ImGui::SetNextWindowSize(ImVec2(430, 450), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSize(ImVec2(430 * Tools::GetScale(), 450 * Tools::GetScale()), ImGuiCond_FirstUseEver);
 
     // Begin the window. Early out if collapsed.
     if(!ImGui::Begin("Settings", &toolActive))
@@ -45,7 +46,7 @@ void SettingsTool::Render(bool& toolActive)
     gSaveManager.GetPrefs()->Set(PREFS_UI, PREFS_SCALE_UI_AT_HIGH_RESOLUTIONS, scaleUIsAtHighResolution);
 
     int minScaleHeight = Prefs::GetMinimumScaleUIHeight();
-    ImGui::SetNextItemWidth(100.0f);
+    ImGui::SetNextItemWidth(100.0f * Tools::GetScale());
     ImGui::InputInt(PREFS_SCALE_UI_MINIMUM_HEIGHT, &minScaleHeight);
     AddTooltip("If the resolution height is below this value, UI scaling will not occur.\nModify this if you think the UI is too big or too small at your target resolution.");
     gSaveManager.GetPrefs()->Set(PREFS_UI, PREFS_SCALE_UI_MINIMUM_HEIGHT, minScaleHeight);
