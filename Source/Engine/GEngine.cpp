@@ -38,6 +38,7 @@
 #include "Tools.h"
 #include "UICanvas.h"
 #include "VerbManager.h"
+#include "VideoHelper.h"
 #include "Window.h"
 
 // Includes for all asset types
@@ -354,8 +355,8 @@ bool GEngine::InitAssetManager()
         return false;
     }
 
-    // Use the locale prefix detected for the data folder that will be used.
-    Localizer::SetLocalePrefix(std::string(1, dataDirectory.localePrefix));
+    // Use the locale detected for the data folder that will be used.
+    Localizer::SetLocale(dataDirectory.localeName, dataDirectory.localePrefix);
 
     // Load GK3.ini from the root directory so we can bootstrap asset search paths.
     gAssetManager.AddSearchPath("");
@@ -547,7 +548,8 @@ void GEngine::ShowOpeningMovies()
         // Otherwise, go straight to the title screen.
         if(gSaveManager.GetRunCount() <= 1)
         {
-            gGK3UI.GetVideoPlayer()->Play("intro", true, true, [this](){
+            // Some localizations (e.g. Italian) caption the intro movie with INTRO.YAK.
+            VideoHelper::PlayVideoWithCaptions("intro", [this](){
                 ShowTitleScreen();
             });
         }

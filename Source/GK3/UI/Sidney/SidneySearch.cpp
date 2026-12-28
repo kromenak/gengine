@@ -500,7 +500,7 @@ void SidneySearch::Init(Actor* parent)
     // This menu bar only has one dropdown (web page history) that is oddly positioned...
     mMenuBar.Init(mRoot, SidneyUtil::GetSearchLocalizer().GetText("ScreenName"));
     mMenuBar.SetFirstDropdownPosition(405.0f);
-    mMenuBar.AddDropdown("History");
+    mMenuBar.AddDropdown(SidneyUtil::GetSearchLocalizer().GetText("HistoryMenuName"));
 
     // Create popup.
     mPopup = new SidneyPopup(mRoot);
@@ -647,15 +647,29 @@ void SidneySearch::Init(Actor* parent)
             mWebPages.insert(section.name);
             #endif
 
+            // Some localizations (e.g. Italian) hard-wrap the term list onto multiple lines, breaking at a space.
+            // A line without a "text" key continues the previous line's term list.
+            std::string termsText;
             for(auto& line : section.lines)
             {
                 if(line.entries[0].key == "text")
                 {
-                    std::vector<std::string> terms = StringUtil::Split(line.entries[0].value, ',');
-                    for(auto& term : terms)
-                    {
-                        mSearchTerms[term] = section.name;
-                    }
+                    termsText = line.entries[0].value;
+                }
+                else if(!termsText.empty())
+                {
+                    termsText += " " + line.entries[0].key;
+                }
+            }
+
+            std::vector<std::string> terms = StringUtil::Split(termsText, ',');
+            for(auto& term : terms)
+            {
+                // Terms are sometimes separated by ", " rather than "," - and a trailing comma leaves an empty term.
+                StringUtil::Trim(term);
+                if(!term.empty())
+                {
+                    mSearchTerms[term] = section.name;
                 }
             }
         }

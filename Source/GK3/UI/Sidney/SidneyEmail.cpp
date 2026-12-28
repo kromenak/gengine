@@ -454,6 +454,9 @@ void SidneyEmail::OnPersist(PersistState& ps)
 
 void SidneyEmail::ReceiveEmail(const std::string& emailId)
 {
+    // Not every localization has every email (e.g. Italian has no Easter Egg email). Only receive emails that exist.
+    if(mAllEmails.find(emailId) == mAllEmails.end()) { return; }
+
     // Add it, but make sure we don't add a dupe.
     auto it = std::find(mReceivedEmails.begin(), mReceivedEmails.end(), emailId);
     if(it == mReceivedEmails.end())

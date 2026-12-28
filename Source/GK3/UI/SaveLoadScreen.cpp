@@ -405,7 +405,7 @@ void SaveLoadScreen::PopulateSaveList(bool justShown)
         }
         else // empty slot
         {
-            entry->nameLabel->SetText("[Empty]");
+            entry->nameLabel->SetText(gLocalizer.GetText("EmptySaveSlot"));
         }
 
         // Position appropriately in list.

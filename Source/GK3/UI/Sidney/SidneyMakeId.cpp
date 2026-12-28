@@ -81,7 +81,7 @@ void SidneyMakeId::Init(Actor* parent)
         // Add header label.
         mIdToPrintLabel = UI::CreateWidgetActor<UILabel>("IdToPrintLabel", idWindow);
         mIdToPrintLabel->SetFont(gAssetManager.LoadAsset<Font>("SID_TEXT_14.FON"));
-        mIdToPrintLabel->SetText("MEDICAL ; DOCTOR");
+        RefreshIdHeader("Menu1Name", "Menu1Item1");
         mIdToPrintLabel->SetHorizonalAlignment(HorizontalAlignment::Right);
         mIdToPrintLabel->SetVerticalAlignment(VerticalAlignment::Top);
         mIdToPrintLabel->SetMasked(true);
