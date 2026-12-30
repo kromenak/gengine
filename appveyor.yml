@@ -65,6 +65,8 @@ for:
   matrix:
     only:
       - image: Ubuntu2404
+  environment:
+    CONFIGURATION: Release # Linux RelWithDebInfo builds are large so using Release instead.
   before_build:
     - sh: sudo apt-get update -qq
     - sh: sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install patchelf mesa-common-dev libgl1-mesa-dev libglu1-mesa-dev
@@ -114,7 +116,8 @@ artifacts:
 #before_deploy:
 #  - echo Before Deploy
 
-# Deploy to GitHub Releases
+# Deploy to GitHub Releases.
+# Commenting this out for now in favor of manual GitHub release creation.
 #deploy:
 #  - provider: GitHub
 #    artifact: Game
