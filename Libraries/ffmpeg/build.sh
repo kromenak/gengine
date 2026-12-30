@@ -68,4 +68,19 @@ else
 	./configure ${SHARED_CONFIGURE_ARGS}
 	make -j$(($(nproc) - 1))
 	make install
+
+	# Linux also needs to set SONAME, similar to what Mac does.
+	if [ ${UNAME} == "Linux" ]; then
+		patchelf --set-soname libavcodec.so out/lib/libavcodec.so
+		patchelf --set-soname libavformat.so out/lib/libavformat.so
+		patchelf --set-soname libavutil.so out/lib/libavutil.so
+		patchelf --set-soname libswresample.so out/lib/libswresample.so
+		patchelf --set-soname libswscale.so out/lib/libswscale.so
+
+		patchelf --replace-needed libavutil.so.60 libavutil.so out/lib/libavcodec.so
+		patchelf --replace-needed libavutil.so.60 libavutil.so out/lib/libavformat.so
+		patchelf --replace-needed libavcodec.so.62 libavcodec.so out/lib/libavformat.so
+		patchelf --replace-needed libavutil.so.60 libavutil.so out/lib/libswresample.so
+		patchelf --replace-needed libavutil.so.60 libavutil.so out/lib/libswscale.so
+	fi
 fi
