@@ -75,7 +75,6 @@ target_include_directories(gk3 PRIVATE
     # Library include dirs
     Libraries/Flex/include
     Libraries/fmod/inc
-    Libraries/GLEW/include
     Libraries/imgui
     Libraries/imgui/backends
     Libraries/minilzo
@@ -179,6 +178,7 @@ set(LIBS_SRC "${PLAT_SOURCE_DIR}/Libraries")
 if(WIN32)
     target_include_directories(gk3 PRIVATE
         Libraries/ffmpeg/win/include
+        Libraries/GLEW/win/include
         Libraries/libpng/win/include
         Libraries/SDL/win/include
         Libraries/zlib/win/include
@@ -188,7 +188,7 @@ if(WIN32)
     target_link_directories(gk3 PRIVATE
         Libraries/ffmpeg/win/bin
         Libraries/fmod/lib/win
-        Libraries/GLEW/lib/win/x86
+        Libraries/GLEW/win/lib/x86
         Libraries/libpng/win/lib
         Libraries/SDL/win/lib/x86
         Libraries/zlib/win/lib
@@ -216,7 +216,7 @@ if(WIN32)
         COMMAND ${CMAKE_COMMAND} -E copy "${LIB_FFMPEG_SRC}/swresample-6.dll" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIB_FFMPEG_SRC}/swscale-9.dll" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/fmod/lib/win/fmod.dll" "${LIB_DEST}"
-        COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/GLEW/lib/win/x86/glew32.dll" "${LIB_DEST}"
+        COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/GLEW/win/lib/x86/glew32.dll" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/libpng/win/lib/libpng16.dll" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/SDL/win/lib/x86/SDL2.dll" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/zlib/win/lib/zlib1.dll" "${LIB_DEST}"
@@ -225,6 +225,7 @@ if(WIN32)
 elseif(APPLE)
     target_include_directories(gk3 PRIVATE
         Libraries/ffmpeg/mac/include
+        Libraries/GLEW/mac/include
         Libraries/libpng/mac/include
         Libraries/SDL/SDL2.framework/Headers
         Libraries/zlib/mac/include
@@ -234,7 +235,7 @@ elseif(APPLE)
     target_link_directories(gk3 PRIVATE
         Libraries/ffmpeg/mac/lib
         Libraries/fmod/lib/mac
-        Libraries/GLEW/lib/mac
+        Libraries/GLEW/mac/lib
         Libraries/libpng/mac/lib
         Libraries/zlib/mac/lib
     )
@@ -279,13 +280,14 @@ elseif(APPLE)
         COMMAND ${CMAKE_COMMAND} -E copy "${LIB_FFMPEG_SRC}/libswresample.dylib" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIB_FFMPEG_SRC}/libswscale.dylib" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/fmod/lib/mac/libfmod.dylib" "${LIB_DEST}"
-        COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/GLEW/lib/mac/libGLEW.dylib" "${LIB_DEST}"
+        COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/GLEW/mac/lib/libGLEW.dylib" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/libpng/mac/lib/libpng.dylib" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/zlib/mac/lib/libz.dylib" "${LIB_DEST}"
     )
 else() # Linux
     target_include_directories(gk3 PRIVATE
         Libraries/ffmpeg/linux/include
+        Libraries/GLEW/linux/include
         Libraries/libpng/linux/include
         Libraries/SDL/linux/include
         Libraries/zlib/linux/include
@@ -295,7 +297,7 @@ else() # Linux
     target_link_directories(gk3 PRIVATE
         Libraries/ffmpeg/linux/lib
         Libraries/fmod/lib/linux
-        Libraries/GLEW/lib/linux
+        Libraries/GLEW/linux/lib
         Libraries/libpng/linux/lib
         Libraries/SDL/linux/lib
         Libraries/zlib/linux/lib
@@ -325,7 +327,7 @@ else() # Linux
         COMMAND ${CMAKE_COMMAND} -E copy "${LIB_FFMPEG_SRC}/libswresample.so" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIB_FFMPEG_SRC}/libswscale.so" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/fmod/lib/linux/libfmod.so" "${LIB_DEST}"
-        COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/GLEW/lib/linux/libGLEW.so" "${LIB_DEST}"
+        COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/GLEW/linux/lib/libGLEW.so" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/libpng/linux/lib/libpng.so" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/zlib/linux/lib/libz.so" "${LIB_DEST}"
         COMMAND ${CMAKE_COMMAND} -E copy "${LIBS_SRC}/SDL/linux/lib/libSDL2.so" "${LIB_DEST}"
