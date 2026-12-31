@@ -1,4 +1,4 @@
-.# libpng
+# libpng
 libpng is used to encode and decode PNG images. This is used for the screenshot tool, as well as saving screenshots for save files.
 
 Grab the latest libpng source code from http://www.libpng.org/pub/png/libpng.html.
