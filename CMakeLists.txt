@@ -2,7 +2,8 @@ cmake_minimum_required(VERSION 3.17)
 
 # Set Apple architectures (do this before "project" line for correct results).
 #TODO: Update this to include arm64 (but need to rebuild dependent libraries).
-set(CMAKE_OSX_ARCHITECTURES "x86_64" CACHE STRING "")
+set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "")
+set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "")
 
 # Define G-Engine project.
 project(gengine VERSION 0.6.0
