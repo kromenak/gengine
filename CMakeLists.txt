@@ -227,7 +227,7 @@ elseif(APPLE)
         Libraries/ffmpeg/mac/include
         Libraries/GLEW/mac/include
         Libraries/libpng/mac/include
-        Libraries/SDL/SDL2.framework/Headers
+        Libraries/SDL/mac/SDL2.framework/Headers
         Libraries/zlib/mac/include
     )
 
@@ -242,7 +242,7 @@ elseif(APPLE)
 
     # Must use find_library for frameworks, such as SDL (rather than target_link_directories).
     # Adding SDL2 as a "source file" under "Frameworks" causes it to be automatically copied to the app bundle on build (exactly what we need).
-    find_library(SDL2 SDL2 PATHS Libraries/SDL REQUIRED NO_DEFAULT_PATH)
+    find_library(SDL2 SDL2 PATHS Libraries/SDL/mac REQUIRED NO_DEFAULT_PATH)
     target_sources(gk3 PRIVATE ${SDL2})
     set_source_files_properties(${SDL2} PROPERTIES MACOSX_PACKAGE_LOCATION "Frameworks")
 
@@ -442,7 +442,7 @@ elseif(APPLE)
         add_custom_command(TARGET gk3
             POST_BUILD
             COMMAND mkdir -p "${MAC_APP_FRAMEWORKS}"
-            COMMAND cp -R "${PLAT_SOURCE_DIR}/Libraries/SDL/SDL2.framework" "${MAC_APP_FRAMEWORKS}"
+            COMMAND cp -R "${PLAT_SOURCE_DIR}/Libraries/SDL/mac/SDL2.framework" "${MAC_APP_FRAMEWORKS}"
             COMMAND ${CMAKE_COMMAND} -E create_symlink "${PLAT_SOURCE_DIR}/Assets" "${MAC_APP_CONTENTS}/Resources/Assets"
             COMMAND ${CMAKE_COMMAND} -E create_symlink "${PLAT_SOURCE_DIR}/Data" "${MAC_APP_CONTENTS}/Resources/Data"
         )
