@@ -16,18 +16,7 @@ Copy headers and library files to their final locations:
 	- DO NOT copy over any other folders or files.
 
 ## Mac
-Run configure and then make/install, similar to Linux.
-
-One other thing to highlight: G-Engine currently only supports Intel-based Mac binaries. If you're on an Apple Silicon Mac, you will need to prefix build commands with an `arch` command:
-```
-arch -arch x86_64 ./configure --prefix=${PWD}/out
-arch -arch x86_64 make install
-```
-
-You will likely need to change the generated library's ID so that it loads correctly at runtime:
-```
-install_name_tool -id @rpath/libz.dylib libz.dylib
-```
+Copy `build.sh` to the root of the zlib source code. Run it with `./build.sh`.
 
 Copy headers and library files to their final locations:
 	- Copy the contents of `out/include` to `Libraries/zlib/mac/include`.
