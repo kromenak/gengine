@@ -6,6 +6,7 @@
 #include "Config.h"
 #include "FileSystem.h"
 #include "Log.h"
+#include "Paths.h"
 #include "StringUtil.h"
 #include "TextAsset.h"
 
@@ -145,10 +146,16 @@ namespace
 
     bool GetOrCreateDataDirectory(const std::string& path, DataDirectory& dataDirectory)
     {
+        std::string absolutePath = path;
+        if(!Path::IsAbsolute(path))
+        {
+            absolutePath = Path::Combine({ Paths::GetDataPath(), path });
+        }
+        
         // Get existing if we already parsed this one.
         for(const DataDirectory& dataDir : dataDirectories)
         {
-            if(StringUtil::EqualsIgnoreCase(dataDir.path, path))
+            if(StringUtil::EqualsIgnoreCase(dataDir.path, absolutePath))
             {
                 dataDirectory = dataDir;
                 return true;
@@ -156,7 +163,7 @@ namespace
         }
 
         // Otherwise, parse it and return it!
-        return ParseDataDirectory(path, dataDirectory);
+        return ParseDataDirectory(absolutePath, dataDirectory);
     }
 
     void DetectDataDirectories()
@@ -166,11 +173,13 @@ namespace
 
         // Get all directories starting with "Data" in the executable directory.
         // Iterate and parse each one.
-        std::vector<std::string> dataDirectoryPaths = Directory::List(".", FILETYPE_DIRECTORY, "Data*");
-        for(const std::string& dataDirectoryPath : dataDirectoryPaths)
+        std::string dataPath = Paths::GetDataPath();
+        Logf("Searching for data directories at path %s.", dataPath.c_str());
+        std::vector<std::string> dataDirectoryNames = Directory::List(dataPath, FILETYPE_DIRECTORY, "Data*");
+        for(const std::string& dataDirectoryName : dataDirectoryNames)
         {
             DataDirectory dataDirectory;
-            if(ParseDataDirectory(dataDirectoryPath, dataDirectory))
+            if(ParseDataDirectory(Path::Combine({ dataPath, dataDirectoryName }), dataDirectory))
             {
                 dataDirectories.push_back(dataDirectory);
             }

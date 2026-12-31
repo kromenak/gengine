@@ -8,7 +8,7 @@
 
 struct DataDirectory
 {
-    // The relative path to this directory.
+    // The absolute path to this directory.
     std::string path;
 
     // The detected localization name for this data.

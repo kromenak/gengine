@@ -470,6 +470,10 @@ void Directory::List(std::vector<std::string>& files, const std::string& path, F
             // Must close directory once finished to avoid leaking handles.
             closedir(dir);
         }
+        else
+        {
+            Logf("Failed to list directory at %s.", path.c_str());
+        }
     }
     #else
         #error "No implementation for Directory::List!"

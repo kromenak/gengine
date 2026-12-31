@@ -445,10 +445,6 @@ bool GEngine::InitAssetManager()
             {
                 // Generate expected path for this asset.
                 std::string path = Path::Combine({ dataDirectory.path, barn });
-                if(!Path::IsAbsolute(dataDirectory.path))
-                {
-                    path = Paths::GetDataPath(path);
-                }
 
                 // Generate error and show error box.
                 std::string error = StringUtil::Format("Could not load barn %s.\n\nMake sure Data directory is populated before running the game.", path.c_str());
