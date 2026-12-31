@@ -8,5 +8,6 @@
 //
 #pragma once
 
+void SetLogFilePath(const char* path);
 void Log(const char* message);
 void Logf(const char* format, ...);

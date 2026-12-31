@@ -8,14 +8,20 @@
 #include <SDL.h>
 
 #include "BuildEnv.h"
+#include "FileSystem.h"
 #include "GEngine.h"
 #include "Log.h"
+#include "Paths.h"
 #include "TextEncode.h"
 
 int main(int argc, char* argv[])
 {
     // Take care of any runtime configuration to ensure the program supports UTF-8.
     Utf8::Enable();
+    
+    // The log writes next to the exe by default.
+    // This doesn't work on some platforms (e.g. a bundled Mac app), so we need to set a valid path early on.
+    SetLogFilePath(Path::Combine({ Paths::GetUserDataPath(), "GK3.log" }).c_str());
 
     // Output version info.
     Log("--------------------");
