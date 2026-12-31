@@ -25,6 +25,8 @@ SHARED_CONFIGURE_ARGS="--prefix=out --disable-static --enable-shared --enable-sm
 --disable-parsers --enable-parser=mpegvideo,mpegaudio,mpeg4video,pcm"
 
 if [ ${UNAME} == "Darwin" ]; then
+	export MACOSX_DEPLOYMENT_TARGET=11.0
+	
 	# Build for Intel Macs.
 	make distclean
 	./configure --enable-cross-compile --arch=x86_64 --target-os=darwin --cc='clang -arch x86_64' --host-cc='clang' ${SHARED_CONFIGURE_ARGS}
@@ -71,12 +73,14 @@ else
 
 	# Linux also needs to set SONAME, similar to what Mac does.
 	if [ ${UNAME} == "Linux" ]; then
+		# Change SONAME on the ffmpeg shared libraries.
 		patchelf --set-soname libavcodec.so out/lib/libavcodec.so
 		patchelf --set-soname libavformat.so out/lib/libavformat.so
 		patchelf --set-soname libavutil.so out/lib/libavutil.so
 		patchelf --set-soname libswresample.so out/lib/libswresample.so
 		patchelf --set-soname libswscale.so out/lib/libswscale.so
 
+		# Also change the SONAME of dependencies between ffmpeg shared libraries.
 		patchelf --replace-needed libavutil.so.60 libavutil.so out/lib/libavcodec.so
 		patchelf --replace-needed libavutil.so.60 libavutil.so out/lib/libavformat.so
 		patchelf --replace-needed libavcodec.so.62 libavcodec.so out/lib/libavformat.so
