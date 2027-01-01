@@ -26,6 +26,13 @@ void AssetManager::Shutdown()
 
 void AssetManager::AddSearchPath(const std::string& searchPath)
 {
+    // Assume an empty search path refers to the current working directory (".").
+    if(searchPath.empty())
+    {
+        AddSearchPath(".");
+        return;
+    }
+    
     auto it = std::find(mSearchPaths.begin(), mSearchPaths.end(), searchPath);
     if(it == mSearchPaths.end())
     {
@@ -35,6 +42,13 @@ void AssetManager::AddSearchPath(const std::string& searchPath)
 
 void AssetManager::RemoveSearchPath(const std::string& searchPath)
 {
+    // Assume an empty search path refers to the current working directory (".").
+    if(searchPath.empty())
+    {
+        RemoveSearchPath(".");
+        return;
+    }
+    
     auto it = std::find(mSearchPaths.begin(), mSearchPaths.end(), searchPath);
     if(it != mSearchPaths.end())
     {

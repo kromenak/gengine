@@ -201,7 +201,7 @@ bool DataHelper::GetDataDirectoryToUse(DataDirectory& dataDirectory)
 
     // Attempt to load GK3.ini config so we can check for data directory and locale preferences.
     AssetManager assetManager;
-    assetManager.AddSearchPath("");
+    assetManager.AddSearchPath(".");
     Config* config = assetManager.LoadAsset<Config>("GK3.ini", AssetScope::Manual);
     if(config != nullptr)
     {

@@ -358,9 +358,9 @@ bool GEngine::InitAssetManager()
     Localizer::SetLocalePrefix(std::string(1, dataDirectory.localePrefix));
 
     // Load GK3.ini from the root directory so we can bootstrap asset search paths.
-    gAssetManager.AddSearchPath("");
+    gAssetManager.AddSearchPath(".");
     Config* config = gAssetManager.LoadAsset<Config>("GK3.ini");
-    gAssetManager.RemoveSearchPath("");
+    gAssetManager.RemoveSearchPath(".");
 
     // The config should be present, but is technically optional.
     if(config != nullptr)
@@ -387,7 +387,7 @@ bool GEngine::InitAssetManager()
     gAssetManager.AddSearchPath(dataDirectory.path);
 
     // Also allow searching the root directory for assets moving forward, but at the lowest priority.
-    gAssetManager.AddSearchPath("");
+    gAssetManager.AddSearchPath(".");
 
     // Register expected extensions for various asset types.
     AssetNameResolver assetNameResolver;
